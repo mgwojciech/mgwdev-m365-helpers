@@ -4,7 +4,7 @@ import { ODataPagedDataProvider } from "./ODataPagedDataProvider";
 
 export class DataversePagedDataProvider<T> extends ODataPagedDataProvider<T> {
     constructor(dataverseClient: IHttpClient, protected dataverseEnv: string, protected tableName: string, expandQuery: string = "", selectQuery: string = "") {
-        super(dataverseClient, `${dataverseEnv}/api/data/v9.0/${tableName}`, false, expandQuery, selectQuery)
+        super(dataverseClient, `${dataverseEnv}/api/data/v9.2/${tableName}`, false, expandQuery, selectQuery)
     }
     public override async getData(): Promise<T[]> {
         let data = await this.callGraphAPI(this.buildInitialQuery());

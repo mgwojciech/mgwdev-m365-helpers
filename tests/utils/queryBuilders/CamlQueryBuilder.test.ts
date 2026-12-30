@@ -1,5 +1,5 @@
 ///<reference types="jest" />
-import { CamlQueryBuilder } from "../../src/utils/queryBuilders/CamlQueryBuilder";
+import { CamlQueryBuilder } from "../../../src/utils/queryBuilders/CamlQueryBuilder";
 describe("CamlQueryBuilder", () => {
 	test("should build a query with a two queries", () => {
 		let query = `<And><Eq><FieldRef Name="Status" /><Value Type="Choice">Ordered</Value></Eq><Eq><FieldRef Name="_ModerationStatus" /><Value Type="ModStat">Pending</Value></Eq></And>`;
@@ -56,7 +56,7 @@ describe("CamlQueryBuilder", () => {
 				type: "Text",
 				comparer: "Eq"
 			});
-		}).toThrowError("Field name is required");
+		}).toThrow("Field name is required");
 	})
 	test("should throw and exception for not ok field type", () => {
 		let camlQueryBuilder = new CamlQueryBuilder();
@@ -68,7 +68,7 @@ describe("CamlQueryBuilder", () => {
 				type: "",
 				comparer: "Eq"
 			});
-		}).toThrowError("Field type is required");
+		}).toThrow("Field type is required");
 	})
 	test("should default to Eq for not ok field comparer", () => {
 		let camlQueryBuilder = new CamlQueryBuilder();
